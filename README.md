@@ -1,3 +1,86 @@
+# Unrealistic Engine — Links, Demos & References
+
+Curated resources for **Unrealistic Engine** (header-only C++17 software rendering + procedural animation runtime), plus demo packages and concept art.
+
+![Tiltrotor Gunship — Pixel Art Render](grok_1797193065857.jpg)
+
+> Software Rendering Runtime  
+> Header-only C++17 procedural animation + Unreal-class colour pipeline
+
+---
+
+## Packaged Demos (this repo)
+
+| File | Description |
+|------|-------------|
+| **Unrealistic-Engine-v0.4.1-Arcade (1).zip** | Latest packaged snapshot of Unrealistic Engine v0.4.1 with the Neon Arcade (brick-breaker / Arkanoid-style) software-rendered demo |
+| **Zero-tiltrotor-gunship.zip** | Sprite-stacked tiltrotor gunship asset / demo package |
+| **game-engine-files-racing.zip** | Racing-related engine files / demo package |
+
+---
+
+## Concept Art & Technical Illustrations
+
+### Tiltrotor Gunship — Hero Shot
+![Tiltrotor over grassland with rotor downwash](grok_1797193065857.jpg)
+
+### Layer-by-Layer Decomposition
+![Sprite-stack decomposition of the tiltrotor (16 s animation frame)](grok_1797193079298.jpg)
+
+### Tiltrotor Downwash / Ground-Effect Visualization
+![Top-down paired vortex field under the rotors](grok_1797193089680.jpg)
+
+### Sprite-Stacking Technique — Side Profile Cutaway
+![Educational cutaway showing 40 horizontal pixel-art slices](grok_1797193105779.jpg)
+
+These images demonstrate **sprite stacking**: multiple thin horizontal pixel-art slices stacked with small gaps to create the illusion of volume and depth without true 3D rendering — well suited to the engine’s software / 2.5D pipelines.
+
+---
+
+## Core Engine Repositories
+
+| Repository | Description | Link |
+|------------|-------------|------|
+| **Unrealistic-Engine** | Main header-only C++17 runtime (v0.4+) | https://github.com/ljrseals-dev/Unrealistic-Engine |
+| **game-engine-files** | Expanded version with lifecycle, physics, animation, editor prototype | https://github.com/ljrseals-dev/game-engine-files |
+| **System-G Engine Workspace** | Larger modular C++20 foundation (ECS, Null RHI, cinema pipeline, MCP tools, deterministic world-building) | https://github.com/ljrseals-dev/System-G-World-Building-Procedural-Generation-Implemented-in-this-increment---Determinist |
+| **procedural-anim** | Upstream pure procedural animation primitives | https://github.com/ljrseals-dev/procedural-anim |
+
+---
+
+## Related Asset & World-Building Kits
+
+| Project | Description | Link |
+|---------|-------------|------|
+| **world-kit** | Modular 3D pixel-art building kit (Blender scripts → GLB + rich metadata + town generator) | https://github.com/iamnbutler/world-kit |
+| **world-kit gallery** | Browse every piece | https://world-kit.nate.rip |
+
+---
+
+## Arcade / Demo Notes
+
+- A self-contained **Neon Arcade Simulation** (brick-breaker / Arkanoid-style) lives in the main Unrealistic Engine tree as `examples/arcade_simulation.cpp`.
+- It is a headless / software-rendered demo — not a full shipping game.
+- The packaged arcade snapshot is available in this repository (see table above).
+
+---
+
+## Quick Reference
+
+- **Language**: C++17 (header-only on CPU path)
+- **Style**: Unreal-inspired `World → Actor → Component`
+- **Focus**: Deterministic software rendering, procedural animation, ACES colour pipeline, bloom, colour grading, sprite-stack techniques
+- **Not**: Full Unreal Engine, GPU backend, or commercial game runtime
+
+---
+
+## License
+
+MIT (same as the upstream engine repositories)
+
+---
+
+*This repository holds curated links, demo packages, and concept art for Unrealistic Engine and related projects.*
 # Unrealistic Engine — Links & References
 
 **No games. No binaries. Just curated links.**
