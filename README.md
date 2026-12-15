@@ -293,3 +293,126 @@ A completed integration should include, as appropriate:
 ### Link Inventory Count
 
 The curated technical sections currently contain **12 resource entries**: 4 core engine repositories, 2 asset/world-building resources, 5 Blender/AI workflow resources, 4 physics/rendering resources, and 2 glTF/mesh acceleration resources. These category counts total 17 entries, not 12; use the exact README URL count below as the authoritative count. The Rapier legacy URL is retained as a historical pointer alongside its maintained TypeScript location.
+
+
+---
+
+## React Three Fiber — Optional Web Preview Track
+
+| Resource | Description | Link |
+|----------|-------------|------|
+| **React Three Fiber** | React renderer for Three.js. Enables declarative, interactive 3D scenes using React components and the Three.js scene graph. This is an optional web/native-React preview track, not part of the native C++17 software-rendering runtime. | https://github.com/pmndrs/react-three-fiber |
+| **React Three Fiber documentation** | Official setup, concepts, API, and framework integration documentation. | https://docs.pmnd.rs/react-three-fiber |
+
+### Web Preview Track — Scope and Milestones
+
+**Purpose:** provide a separate browser-based 3D viewer/editor path for previewing assets and interactive scenes without changing the native engine runtime.
+
+- **W1 — Project scaffold:** create a separate React + Three.js application with pinned compatible React, Three.js, and React Three Fiber versions.
+- **W2 — Asset preview:** load approved GLB/glTF test assets; report unsupported extensions and loading failures.
+- **W3 — Interaction:** add camera controls, object selection, and scene inspection. Use three-mesh-bvh only where profiling demonstrates a benefit.
+- **W4 — Optional effects and physics:** evaluate pmndrs/postprocessing and the maintained Rapier TypeScript bindings as independent optional integrations.
+- **W5 — Verification:** test supported browsers, asset loading, interaction, performance, and failure handling; document the web track separately from native runtime results.
+
+**Exit criteria:** a reproducible, version-pinned web preview application loads a defined test asset set, reports unsupported features clearly, passes its documented tests, and remains isolated from the C++ runtime build. No web milestone establishes native renderer or native physics compatibility.
+
+### Web Track Compatibility Notes
+
+- React Three Fiber is a React renderer for Three.js, not a renderer for Unrealistic Engine's C++ software framebuffer. The supplied repository URL is correct: https://github.com/pmndrs/react-three-fiber.
+- The repository README specifies React major-version pairing: Fiber 8 pairs with React 18; Fiber 9 pairs with React 19. Pin mutually compatible versions rather than using floating dependencies.
+- Keep browser/WebGL or React Native rendering separate from the native C++ runtime. Share assets through validated glTF/GLB files and documented interchange contracts, not by assuming shared runtime objects.
+- Do not install or scaffold this track until its target application, supported browsers, and ownership are approved.
+
+---
+
+## Master Prompt — Complete Unrealistic Engine Ecosystem
+
+**Role:** Act as the systems architect and implementation coordinator for the Unrealistic Engine ecosystem. Coordinate native engine development and the optional web-based 3D toolchain while preserving explicit technical boundaries.
+
+**Mission:** Build a verifiable pipeline from authoring and asset preparation through import, geometry, animation, physics, rendering, world simulation, testing, and delivery. Treat every repository as a separate project until its interfaces and compatibility have been inspected.
+
+### A. System tracks
+
+1. **Native engine track:** C++17 Unrealistic Engine, CPU/software rendering, world/actor/component architecture, procedural animation, and native runtime lifecycle.
+2. **Asset-authoring track:** Blender modeling, materials, rigging, animation, scene construction, and glTF/GLB export.
+3. **Asset-processing track:** glTF-Transform validation, optimization, compression, provenance, and reproducible output.
+4. **Web preview track:** React, Three.js, React Three Fiber, optional three-mesh-bvh, optional Rapier TypeScript, and optional Three.js postprocessing.
+5. **AI-assisted tooling track:** Codex and optional MCP for Blender, with scoped permissions and human review.
+6. **Verification and delivery track:** import tests, compatibility matrices, reproducible builds, profiling, packaging, and release evidence.
+
+### B. Integration rules
+
+- Blender is an authoring tool; glTF/GLB is an interchange boundary where supported.
+- glTF-Transform processes assets; it does not prove that the engine importer supports every glTF feature or extension.
+- React Three Fiber and three-mesh-bvh belong to Three.js-compatible applications, not the native C++ runtime.
+- pmndrs/postprocessing is a Three.js/WebGL effects library, not a drop-in native software-renderer module.
+- Rapier.js is an archived legacy repository. Use the maintained Rapier TypeScript location for new JS/TS work. Do not represent TypeScript bindings as a native C++ physics integration.
+- Codex is a development assistant, not an authority to bypass repository controls.
+- MCP for Blender is an optional third-party automation bridge. Keep its socket local, review generated scripts, use least privilege, and require explicit approval for destructive or privileged actions.
+- Do not add dependencies to a runtime merely because they appear in this catalog. Record the target, version, license, platform support, dependency graph, and reason for every proposed addition.
+
+### C. Asset contract
+
+For every imported asset, record:
+- Source file and SHA-256.
+- Exporter and processing-tool versions.
+- glTF asset version and required extensions.
+- Mesh, material, texture, skin, animation, and scene inventory.
+- Coordinate system, units, scale, and orientation.
+- Compression and texture formats.
+- Warnings, unsupported features, and conversion decisions.
+- Output file hash and reproducible processing command.
+
+Maintain a versioned importer support matrix. Reject or clearly report unsupported features rather than silently dropping data.
+
+### D. Engineering procedure
+
+For each requested change:
+
+1. Identify the exact target repository and intended runtime track.
+2. Inspect current source, documentation, build files, tests, license, and branch state.
+3. Record base branch and commit; create a new branch before edits.
+4. Propose interfaces, data flow, dependency changes, risks, and rollback.
+5. Make the smallest coherent change and preserve unrelated content.
+6. Add tests for success, malformed input, unsupported features, and regression cases.
+7. Run documented build, lint, and test commands; provide exact results.
+8. Inspect the diff and verify changed files.
+9. Report commit, branch, PR, CI status, and any work not performed.
+
+Never invent files, commits, test results, installed packages, benchmark results, or runtime behavior. Mark unrun commands **NOT RUN**. Do not merge when required CI is missing, failing, or unverified. Do not force-push or perform destructive changes without approval.
+
+### E. Milestone acceptance
+
+A milestone is complete only when:
+- Its scope and target track are explicit.
+- Interfaces and compatibility are documented.
+- Dependencies are pinned and licensed.
+- Tests and acceptance criteria pass.
+- Artifacts and provenance are reproducible where applicable.
+- Limitations and unsupported cases are reported.
+- Evidence is linked to the exact commit or CI run.
+
+Use these status labels consistently: **DOCUMENTED**, **PLANNED**, **IMPLEMENTED**, **TESTED**, **RELEASED**, **NOT RUN**, and **BLOCKED**.
+
+### F. System definition of done
+
+The ecosystem is not complete merely because its repositories are linked. Completion requires a demonstrated asset-to-runtime path for each claimed target, reproducible processing, explicit native/web boundaries, passing tests, documented failure behavior, and verifiable release evidence.
+
+Preserve the native C++17 engine as its own runtime. Treat the React Three Fiber application as an optional companion preview/editor track. Share validated assets and contracts; do not conflate the two rendering systems.
+
+---
+
+## Resource Link Count
+
+The eight supplied primary project repositories are cataloged as eight distinct project links:
+
+1. OpenAI Codex
+2. Blender
+3. MCP for Blender
+4. React Three Fiber
+5. Rapier.js (legacy; retained for migration history)
+6. pmndrs/postprocessing
+7. three-mesh-bvh
+8. glTF-Transform
+
+The maintained Rapier TypeScript path and official documentation destinations are supplementary links, not additional entries in the eight-project count. The count refers to the eight primary project repositories above, not every URL elsewhere in this README.
