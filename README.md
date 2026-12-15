@@ -162,3 +162,24 @@ These resources extend the curated engine links with a Blender-based asset workf
 - The documented integration supports Blender 3.0 or newer and MCP clients including Codex.
 - The add-on's local socket endpoint defaults to `localhost:9876`. Its socket server does not provide authentication or encryption; keep it bound to localhost and do not expose the port to an untrusted network. Review the setup and use its safe-mode option before allowing AI-generated scripts to execute.
 - Listing these projects does not install Blender, Codex, the MCP server, or the Blender add-on, and does not establish that any of them are configured on a particular machine.
+
+
+---
+
+## Physics & Real-Time Rendering Effects
+
+These JavaScript/TypeScript resources are useful for browser-based or Three.js-facing tooling, interactive previews, and web game prototypes. They are complementary references; they do not imply that the C++ Unrealistic Engine runtime already uses these libraries.
+
+| Resource | Description | Link |
+|----------|-------------|------|
+| **Rapier.js (legacy repository)** | Original JavaScript bindings repository. This repository is archived and read-only; its contents were migrated into the main Rapier repository. Use the maintained TypeScript directory below for current development. | https://github.com/dimforge/rapier.js |
+| **Rapier TypeScript bindings (current location)** | Official JavaScript/TypeScript bindings for the Rapier physics engine, maintained in the main Rapier repository. Suitable for 2D/3D rigid-body physics, collision detection, and scene queries in web applications. | https://github.com/dimforge/rapier/tree/master/typescript |
+| **pmndrs/postprocessing** | Three.js post-processing library providing an EffectComposer/pass workflow and effects such as bloom, blur, depth of field, color grading, chromatic aberration, SSAO, outlines, and tone mapping. Requires Three.js as a peer dependency. | https://github.com/pmndrs/postprocessing |
+| **postprocessing documentation** | API and usage documentation for the Three.js post-processing pipeline. | https://pmndrs.github.io/postprocessing/public/docs/ |
+
+### Selection Notes
+
+- Do not start new integration work against the archived `dimforge/rapier.js` repository; follow its migration notice to `dimforge/rapier/tree/master/typescript`.
+- Treat Rapier as a physics subsystem candidate and pmndrs/postprocessing as a rendering-effects subsystem candidate. They solve different problems and can be evaluated independently.
+- pmndrs/postprocessing is a WebGL/Three.js library; it is not a drop-in post-processing implementation for a native C++ renderer. A native backend would need its own compatible render-pass/effect implementation or an explicit web-rendering bridge.
+- No dependencies were installed and no engine code was changed by adding these references.
