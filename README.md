@@ -81,6 +81,7 @@ MIT (same as the upstream engine repositories)
 ---
 
 *This repository holds curated links, demo packages, and concept art for Unrealistic Engine and related projects.*
+
 # Unrealistic Engine — Links & References
 
 **No games. No binaries. Just curated links.**
@@ -138,3 +139,26 @@ MIT (same as the upstream engine repositories)
 ---
 
 *This is a links-only repository. It contains no source code, assets, or playable games.*
+
+---
+
+## Blender & AI-Assisted 3D Workflow
+
+These resources extend the curated engine links with a Blender-based asset workflow and an AI-to-Blender integration path. They are related tools, not components already installed in this repository.
+
+| Resource | Description | Link |
+|----------|-------------|------|
+| **Blender** | Official Blender source repository (GitHub mirror). Blender is a free, open-source 3D creation suite covering modeling, rigging, animation, simulation, rendering, compositing, and motion tracking. | https://github.com/blender/blender |
+| **OpenAI Codex** | Open-source local coding agent for terminal-based development; can be used as an MCP client in supported workflows. | https://github.com/openai/codex |
+| **MCP for Blender** | Independent, open-source MCP integration connecting compatible AI clients to Blender through a Blender add-on and a Python MCP server. | https://www.mcp-for-blender.com/ |
+| **MCP for Blender source** | GitHub source repository for the MCP server and Blender add-on. | https://github.com/ahujasid/mcp-for-blender |
+| **MCP for Blender documentation** | Setup, supported clients, integrations, and usage guides. | https://www.mcp-for-blender.com/docs/ |
+
+### Integration and Safety Notes
+
+- Blender's GitHub repository is an official mirror; Blender's upstream project is hosted at projects.blender.org. The mirror's README warns that Git LFS may require `GIT_LFS_SKIP_SMUDGE=1` for an initial clone.
+- MCP for Blender is a community project and is **not affiliated with or endorsed by the Blender Foundation**.
+- The MCP setup has two parts: the Python MCP server launched by the AI client and the Blender add-on running inside Blender. Both are required.
+- The documented integration supports Blender 3.0 or newer and MCP clients including Codex.
+- The add-on's local socket endpoint defaults to `localhost:9876`. Its socket server does not provide authentication or encryption; keep it bound to localhost and do not expose the port to an untrusted network. Review the setup and use its safe-mode option before allowing AI-generated scripts to execute.
+- Listing these projects does not install Blender, Codex, the MCP server, or the Blender add-on, and does not establish that any of them are configured on a particular machine.
