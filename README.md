@@ -208,3 +208,63 @@ These are alternative engine/rendering choices, not a single combined runtime. S
 - Pin versions, document licenses, verify browser support, and run automated tests against the exact versions selected for each project.
 
 The practical starting point is **Three.js + Rapier.js + Blender MCP + Playwright**. Expand only when a concrete project requirement justifies another dependency.
+
+
+---
+
+## Game Development Tool Directory — 20 Additional Projects
+
+This section is a **discovery catalog**, not an install manifest. The projects span different languages, engines, renderers, editors, and workflows. In particular, Flax, Murder, Kaiju, Unity Boss Room, and the other engine-specific projects are alternatives or ecosystem-specific resources; they should not be combined into one runtime without a deliberate integration design.
+
+### 1. Game engines and engine foundations
+
+| Project | What it is | Official repository |
+|---|---|---|
+| Flax Engine | C#-oriented, open-source 3D game engine and editor | https://github.com/FlaxEngine/FlaxEngine |
+| Murder | C# game engine/framework built around an ECS-oriented architecture | https://github.com/isadorasophia/murder |
+| Kaiju | Go-based game engine project with a Vulkan-oriented rendering direction | https://github.com/KaijuEngine/kaiju |
+
+### 2. 2D sprites, animation, and game-art generation
+
+| Project | What it is | Official repository |
+|---|---|---|
+| Agent Sprite Forge | Agent skill/tooling for generating sprite sheets, transparent frames, GIFs, and layered maps | https://github.com/0x0funky/agent-sprite-forge |
+| sprite-gen | Sprite and animation-atlas generation tooling | https://github.com/aldegad/sprite-gen |
+| Sprite Stacking | Tooling for creating rotatable faux-3D sprites from stacked pixel-art views | https://github.com/danielwh2/sprite-stacking |
+| Sprite Glow | Unity sprite glow effect/package | https://github.com/elringus/sprite-glow |
+
+### 3. Maps, terrain, and procedural worlds
+
+| Project | What it is | Official repository |
+|---|---|---|
+| Fantasy Map Generator | Procedural fantasy map generation and editing | https://github.com/Azgaar/Fantasy-Map-Generator |
+| Arnis | Procedural Minecraft world generation from real-world geographic data | https://github.com/louis-e/arnis |
+| TerraForge3D | Procedural 3D terrain generation application | https://github.com/Jaysmito101/TerraForge3D |
+| ALIEN | GPU-oriented artificial-life / particle simulation environment | https://github.com/chrxh/alien |
+
+### 4. Shaders, audio, and agent workflows
+
+| Project | What it is | Official repository |
+|---|---|---|
+| shader-skills | Reusable shader-development skills and references for coding agents | https://github.com/gokayfem/shader-skills |
+| earshot | Audio/SFX tooling with CLI, Python, and MCP-oriented workflows | https://github.com/Leonxlnx/earshot |
+| Audio Studio MCP | MCP server/project for audio-production workflows | https://github.com/kanaworksai-hue/audio-studio-mcp |
+| Gamedev Agent Skills | Curated collection of agent skills for game development | https://github.com/gamedev-skills/awesome-gamedev-agent-skills |
+
+### 5. AI-assisted game creation, samples, publishing, and tabletop
+
+| Project | What it is | Official repository |
+|---|---|---|
+| OpenGame | AI-assisted game-development/studio workflow | https://github.com/nexu-io/opengame |
+| OhMyGame | AI-assisted game creation workspace | https://github.com/WhiteTowerAI/ohmygame |
+| Unity Boss Room | Unity multiplayer co-op sample project | https://github.com/Unity-Technologies/com.unity.multiplayer.samples.coop |
+| itch | Open-source itch.io desktop application | https://github.com/itchio/itch |
+| Tabletop Club | Open-source virtual tabletop application | https://github.com/drwhut/tabletop-club |
+
+### Selection and compatibility notes
+
+- Treat the three engine foundations above as separate engine choices. Do not assume a project written for one can be dropped into another.
+- Sprite and map-generation tools generally produce assets or intermediate data; confirm export formats, licensing, and runtime compatibility before adopting their output.
+- Unity Boss Room is a Unity sample, not a general-purpose multiplayer library.
+- Audio and agent tools may require their own runtimes, services, or MCP hosts. Review their READMEs and dependency/security posture before enabling them.
+- This catalog records links for evaluation. It does **not** install dependencies, execute third-party code, or imply that any project has been integrated or tested here.
