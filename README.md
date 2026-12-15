@@ -183,3 +183,23 @@ These JavaScript/TypeScript resources are useful for browser-based or Three.js-f
 - Treat Rapier as a physics subsystem candidate and pmndrs/postprocessing as a rendering-effects subsystem candidate. They solve different problems and can be evaluated independently.
 - pmndrs/postprocessing is a WebGL/Three.js library; it is not a drop-in post-processing implementation for a native C++ renderer. A native backend would need its own compatible render-pass/effect implementation or an explicit web-rendering bridge.
 - No dependencies were installed and no engine code was changed by adding these references.
+
+
+---
+
+## glTF Asset Processing & Mesh Spatial Acceleration
+
+These resources complement the Blender asset-creation workflow above. glTF-Transform is an asset-pipeline tool; three-mesh-bvh is a Three.js geometry acceleration library. They are JavaScript/TypeScript ecosystem references and are not native C++ engine dependencies.
+
+| Resource | Description | Link |
+|----------|-------------|------|
+| **glTF-Transform** | JavaScript/TypeScript SDK and CLI for reading, editing, validating, and optimizing glTF 2.0 / GLB assets. Supports reusable transforms, pruning unused data, deduplication, geometry compression (Draco / Meshopt), and texture processing (WebP / KTX2 workflows). | https://github.com/donmccurdy/glTF-Transform |
+| **three-mesh-bvh** | Bounding Volume Hierarchy implementation for Three.js meshes. Accelerates raycasting and supports spatial queries, intersections, geometry tools, and related workflows. | https://github.com/gkjohnson/three-mesh-bvh |
+
+### Pipeline and Compatibility Notes
+
+- A practical asset path is **Blender authoring → glTF/GLB export → glTF-Transform optimization/validation → runtime asset import**. Treat compression and texture conversion as explicit pipeline steps; verify that the target runtime supports the selected glTF extensions and texture formats.
+- glTF-Transform is suitable for reproducible batch processing as well as scripted Web/Node.js workflows. Optional packages and codecs (for example, Draco, Meshopt, Sharp, and KTX tooling) must be selected and version-pinned according to the actual transforms used.
+- three-mesh-bvh integrates with Three.js geometry and raycasting. It is appropriate for a Three.js viewer, editor, or browser runtime; it is not automatically usable by the native C++ Unrealistic Engine renderer or physics layer.
+- The Rapier.js URL supplied again is already cataloged in **Physics & Real-Time Rendering Effects** above. That repository is archived; use the linked Rapier TypeScript location in the main repository for current JavaScript/TypeScript development.
+- These entries are reference documentation only. No npm packages, codecs, engine modules, or runtime integrations were installed or configured.
