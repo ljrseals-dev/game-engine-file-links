@@ -138,3 +138,73 @@ MIT (same as the upstream engine repositories)
 ---
 
 *This is a links-only repository. It contains no source code, assets, or playable games.*
+
+
+---
+
+## Open-Source Web 3D Game Development Stack
+
+A curated technology menu for building browser-based 3D games and interactive worlds with AI-assisted development. These projects are **not** intended to be installed all together: choose one primary engine/rendering approach and add only compatible supporting libraries.
+
+### Recommended starter stack
+
+Start with these four components for a small WebGL/WebGPU-oriented project:
+
+| Component | Role | Official repository |
+|---|---|---|
+| [Three.js](https://github.com/mrdoob/three.js) | Browser 3D rendering foundation | https://github.com/mrdoob/three.js |
+| [Rapier.js](https://github.com/dimforge/rapier.js) | Physics simulation | https://github.com/dimforge/rapier.js |
+| [Blender MCP](https://github.com/ahujasid/mcp-for-blender) | Blender automation and asset workflow through MCP | https://github.com/ahujasid/mcp-for-blender |
+| [Playwright](https://github.com/microsoft/playwright) | Browser automation and regression testing | https://github.com/microsoft/playwright |
+
+### 1. Official Codex stack
+
+| Project | Purpose | Repository |
+|---|---|---|
+| Codex CLI | Coding agent command-line interface | https://github.com/openai/codex |
+| Codex Plugins | Plugin ecosystem | https://github.com/openai/plugins |
+| OpenAI Skills | Reusable agent skills | https://github.com/openai/skills |
+
+### 2. 3D worlds and game engines
+
+These are alternative engine/rendering choices, not a single combined runtime. Select the one that fits the project.
+
+| Project | Purpose | Repository |
+|---|---|---|
+| Three.js | JavaScript 3D library for the web | https://github.com/mrdoob/three.js |
+| React Three Fiber | React renderer for Three.js | https://github.com/pmndrs/react-three-fiber |
+| Drei | Helpers and abstractions for React Three Fiber | https://github.com/pmndrs/drei |
+| PlayCanvas | Web-first 3D engine and editor | https://github.com/playcanvas/engine |
+| Babylon.js | Full-featured web 3D engine | https://github.com/BabylonJS/Babylon.js |
+| Godot | General-purpose open-source game engine; web export is one deployment option | https://github.com/godotengine/godot |
+| Phaser | 2D HTML5 game framework | https://github.com/phaserjs/phaser |
+| PixiJS | 2D WebGL/WebGPU rendering engine | https://github.com/pixijs/pixijs |
+
+### 3. Physics, shaders, UI, and 3D assets
+
+| Project | Purpose | Repository |
+|---|---|---|
+| Rapier.js | Physics engine bindings for JavaScript/WebAssembly | https://github.com/dimforge/rapier.js |
+| Postprocessing | Post-processing effects for Three.js | https://github.com/pmndrs/postprocessing |
+| uikit | 3D user-interface components for Three.js | https://github.com/pmndrs/uikit |
+| Blender MCP | MCP integration for controlling Blender | https://github.com/ahujasid/mcp-for-blender |
+
+### 4. Multiplayer, audio, state, and automated playtesting
+
+| Project | Purpose | Repository |
+|---|---|---|
+| Colyseus | Multiplayer game server and room framework | https://github.com/colyseus/colyseus |
+| Tone.js | Web Audio framework for interactive music and sound | https://github.com/Tonejs/Tone.js |
+| ZzFX | Compact procedural sound-effects library | https://github.com/KilledByAPixel/ZzFX |
+| Playwright | Browser automation and end-to-end regression testing | https://github.com/microsoft/playwright |
+| Zustand | Lightweight state management for React applications | https://github.com/pmndrs/zustand |
+
+### Integration guidance
+
+- Do not combine multiple full engines by default. Three.js, PlayCanvas, Babylon.js, and Godot represent different primary runtime choices; Phaser and PixiJS are primarily 2D-oriented alternatives.
+- React Three Fiber and Drei belong together in a React-based Three.js application; they are not required for a vanilla Three.js project.
+- Rapier.js, Playwright, Tone.js, Colyseus, and Zustand are supporting technologies whose usefulness depends on the architecture.
+- Blender MCP is an asset-authoring workflow integration, not a runtime dependency shipped to players.
+- Pin versions, document licenses, verify browser support, and run automated tests against the exact versions selected for each project.
+
+The practical starting point is **Three.js + Rapier.js + Blender MCP + Playwright**. Expand only when a concrete project requirement justifies another dependency.
