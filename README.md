@@ -81,64 +81,6 @@ MIT (same as the upstream engine repositories)
 ---
 
 *This repository holds curated links, demo packages, and concept art for Unrealistic Engine and related projects.*
-# Unrealistic Engine — Links & References
-
-**No games. No binaries. Just curated links.**
-
-This repository collects official and related resources for **Unrealistic Engine** (header-only C++17 software rendering + procedural animation runtime).
-
-![Unrealistic Engine Logo](https://raw.githubusercontent.com/ljrseals-dev/Unrealistic-Engine/main/docs/unrealistic_engine_logo.jpg)
-
-> Software Rendering Runtime  
-> Header-only C++17 procedural animation + Unreal-class colour pipeline
-
----
-
-## Core Engine Repositories
-
-| Repository | Description | Link |
-|------------|-------------|------|
-| **Unrealistic-Engine** | Main header-only C++17 runtime (v0.4+) | https://github.com/ljrseals-dev/Unrealistic-Engine |
-| **game-engine-files** | Expanded version with lifecycle, physics, animation, editor prototype | https://github.com/ljrseals-dev/game-engine-files |
-| **System-G Engine Workspace** | Larger modular C++20 foundation (ECS, Null RHI, cinema pipeline, MCP tools, deterministic world-building). Includes legacy Unrealistic Engine path | https://github.com/ljrseals-dev/System-G-World-Building-Procedural-Generation-Implemented-in-this-increment---Determinist |
-| **procedural-anim** | Upstream pure procedural animation primitives | https://github.com/ljrseals-dev/procedural-anim |
-
----
-
-## Related Asset & World-Building Kits
-
-| Project | Description | Link |
-|---------|-------------|------|
-| **world-kit** | Modular 3D pixel-art building kit (Blender scripts → GLB + rich metadata + town generator). Excellent source of modular assets | https://github.com/iamnbutler/world-kit |
-| **world-kit gallery** | Browse every piece | https://world-kit.nate.rip |
-
----
-
-## Arcade / Demo Notes
-
-- A self-contained **Neon Arcade Simulation** (brick-breaker / Arkanoid-style) exists inside the main Unrealistic Engine tree as an example (`examples/arcade_simulation.cpp`).
-- It is a headless / software-rendered demo only — not a full shipping game.
-- Latest packaged snapshot with the arcade example: *Unrealistic-Engine-v0.4.1-Arcade.zip* (distributed separately).
-
----
-
-## Quick Reference
-
-- **Language**: C++17 (header-only on CPU path)
-- **Style**: Unreal-inspired `World → Actor → Component`
-- **Focus**: Deterministic software rendering, procedural animation, ACES colour pipeline, bloom, colour grading
-- **Not**: Full Unreal Engine, GPU backend, or commercial game runtime
-
----
-
-## License
-
-MIT (same as the upstream engine repositories)
-
----
-
-*This is a links-only repository. It contains no source code, assets, or playable games.*
-
 
 ---
 
@@ -153,7 +95,7 @@ Start with these four components for a small WebGL/WebGPU-oriented project:
 | Component | Role | Official repository |
 |---|---|---|
 | [Three.js](https://github.com/mrdoob/three.js) | Browser 3D rendering foundation | https://github.com/mrdoob/three.js |
-| [Rapier TypeScript bindings](https://github.com/dimforge/rapier/tree/master/typescript) | JavaScript/TypeScript physics simulation (maintained location) | https://github.com/dimforge/rapier/tree/master/typescript |
+| [Rapier TypeScript bindings](https://github.com/dimforge/rapier/tree/master/typescript) | Physics simulation | https://github.com/dimforge/rapier/tree/master/typescript |
 | [Blender MCP](https://github.com/ahujasid/mcp-for-blender) | Blender automation and asset workflow through MCP | https://github.com/ahujasid/mcp-for-blender |
 | [Playwright](https://github.com/microsoft/playwright) | Browser automation and regression testing | https://github.com/microsoft/playwright |
 
@@ -184,7 +126,7 @@ These are alternative engine/rendering choices, not a single combined runtime. S
 
 | Project | Purpose | Repository |
 |---|---|---|
-| Rapier TypeScript bindings | Physics engine bindings for JavaScript/WebAssembly (maintained location) | https://github.com/dimforge/rapier/tree/master/typescript |
+| Rapier TypeScript bindings | Physics engine bindings for JavaScript/WebAssembly | https://github.com/dimforge/rapier/tree/master/typescript |
 | Postprocessing | Post-processing effects for Three.js | https://github.com/pmndrs/postprocessing |
 | uikit | 3D user-interface components for Three.js | https://github.com/pmndrs/uikit |
 | Blender MCP | MCP integration for controlling Blender | https://github.com/ahujasid/mcp-for-blender |
@@ -203,12 +145,14 @@ These are alternative engine/rendering choices, not a single combined runtime. S
 
 - Do not combine multiple full engines by default. Three.js, PlayCanvas, Babylon.js, and Godot represent different primary runtime choices; Phaser and PixiJS are primarily 2D-oriented alternatives.
 - React Three Fiber and Drei belong together in a React-based Three.js application; they are not required for a vanilla Three.js project.
-- Rapier.js, Playwright, Tone.js, Colyseus, and Zustand are supporting technologies whose usefulness depends on the architecture.
+- Rapier TypeScript bindings, Playwright, Tone.js, Colyseus, and Zustand are supporting technologies whose usefulness depends on the architecture.
 - Blender MCP is an asset-authoring workflow integration, not a runtime dependency shipped to players.
 - Pin versions, document licenses, verify browser support, and run automated tests against the exact versions selected for each project.
 
-The practical starting point is **Three.js + Rapier.js + Blender MCP + Playwright**. Expand only when a concrete project requirement justifies another dependency.
+The practical starting point is **Three.js + Rapier TypeScript bindings + Blender MCP + Playwright**. Expand only when a concrete project requirement justifies another dependency.
 
+
+---
 
 ---
 
@@ -228,6 +172,8 @@ Coverage: rendering and game technology; procedural materials; local AI and agen
 ## Repository scope and status
 
 This repository contains curated references plus the packaged demo/artwork files listed above. The presence of a ZIP, image, or external link does not establish that a game is production-ready or that an external project is installed or integrated. The native Unrealistic Engine remains a header-only C++17 CPU/software-rendering runtime; browser tooling is a separate optional track.
+
+---
 
 ## Blender & AI-Assisted 3D Workflow
 
@@ -261,7 +207,7 @@ These JavaScript/TypeScript resources are useful for browser-based or Three.js-f
 
 | Resource | Description | Link |
 |----------|-------------|------|
-| **Rapier.js (legacy repository)** | Original JavaScript bindings repository. This repository is archived and read-only; its contents were migrated into the main Rapier repository. Use the maintained TypeScript directory below for current development. | https://github.com/dimforge/rapier.js |
+| **Rapier TypeScript bindings (legacy repository)** | Original JavaScript bindings repository. This repository is archived and read-only; its contents were migrated into the main Rapier repository. Use the maintained TypeScript directory below for current development. | https://github.com/dimforge/rapier/tree/master/typescript |
 | **Rapier TypeScript bindings (current location)** | Official JavaScript/TypeScript bindings for the Rapier physics engine, maintained in the main Rapier repository. Suitable for 2D/3D rigid-body physics, collision detection, and scene queries in web applications. | https://github.com/dimforge/rapier/tree/master/typescript |
 | **pmndrs/postprocessing** | Three.js post-processing library providing an EffectComposer/pass workflow and effects such as bloom, blur, depth of field, color grading, chromatic aberration, SSAO, outlines, and tone mapping. Requires Three.js as a peer dependency. | https://github.com/pmndrs/postprocessing |
 | **postprocessing documentation** | API and usage documentation for the Three.js post-processing pipeline. | https://pmndrs.github.io/postprocessing/public/docs/ |
@@ -292,7 +238,7 @@ These resources complement the Blender asset-creation workflow above. glTF-Trans
 - A practical asset path is **Blender authoring → glTF/GLB export → glTF-Transform optimization/validation → runtime asset import**. Treat compression and texture conversion as explicit pipeline steps; verify that the target runtime supports the selected glTF extensions and texture formats.
 - glTF-Transform is suitable for reproducible batch processing as well as scripted Web/Node.js workflows. Optional packages and codecs (for example, Draco, Meshopt, Sharp, and KTX tooling) must be selected and version-pinned according to the actual transforms used.
 - three-mesh-bvh integrates with Three.js geometry and raycasting. It is appropriate for a Three.js viewer, editor, or browser runtime; it is not automatically usable by the native C++ Unrealistic Engine renderer or physics layer.
-- The Rapier.js URL supplied again is already cataloged in **Physics & Real-Time Rendering Effects** above. That repository is archived; use the linked Rapier TypeScript location in the main repository for current JavaScript/TypeScript development.
+- The Rapier TypeScript bindings URL supplied again is already cataloged in **Physics & Real-Time Rendering Effects** above. That repository is archived; use the linked Rapier TypeScript location in the main repository for current JavaScript/TypeScript development.
 - These entries are reference documentation only. No npm packages, codecs, engine modules, or runtime integrations were installed or configured.
 
 
