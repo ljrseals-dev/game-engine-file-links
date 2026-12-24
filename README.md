@@ -208,3 +208,17 @@ These are alternative engine/rendering choices, not a single combined runtime. S
 - Pin versions, document licenses, verify browser support, and run automated tests against the exact versions selected for each project.
 
 The practical starting point is **Three.js + Rapier.js + Blender MCP + Playwright**. Expand only when a concrete project requirement justifies another dependency.
+
+
+---
+
+## ljrseals-dev External Engineering Ecosystem Expansion
+
+This repository also maintains an evidence-gated catalog of independently maintained upstream projects relevant to the wider `ljrseals-dev` portfolio. The catalog is a discovery and evaluation registry, **not** an instruction to install every project or import code wholesale.
+
+- [External repository expansion catalog](catalog/EXTERNAL-REPOSITORY-EXPANSION-2026-12-24.md) — candidate projects, destination mapping, license caveats, platform boundaries and adoption decisions.
+- [Build tracker and work-order status](catalog/BUILD-TRACKER-2026-12-24.md) — separate evaluation PRs, evidence gathered, CI status and work not yet performed.
+
+Coverage: rendering and game technology; procedural materials; local AI and agent infrastructure; defensive security and software supply chain; audio/DSP; video/media; embedded and Dreamcast/SH-4; data, historical corpora and memory systems.
+
+**Adoption rule:** no integration is approved by catalog inclusion alone. Pin upstream commits, verify complete licensing and notices, inspect build scripts/dependencies/network behavior, generate an SBOM, run security checks and destination tests, and preserve offline/platform constraints. Keep full-engine alternatives mutually exclusive unless a concrete architecture justifies them. Dreamcast runtime changes require KallistiOS/SH-4 evidence. The `redesigned-fiesta` repository is explicitly out of scope.
