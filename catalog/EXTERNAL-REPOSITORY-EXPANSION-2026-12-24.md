@@ -602,3 +602,62 @@ Source: GitHub repository search `org:ljrseals-dev`, pages 1–5, retrieved 2026
 ## 9. Audit limitations and next step
 
 This catalog is evidence-backed at the repository metadata/license-documentation level for the cited candidates, but **no candidate was cloned, built, fuzzed, SBOM-scanned, or security-reviewed at source level** in this phase. Several candidates are deliberately marked B, R or H. Before implementation, refresh release/commit data and run the adoption gates above. Search results can omit private, unindexed, archived or permission-restricted repositories; reconcile the 413 search entries with GitHub's complete repository listing and page/cursor behavior before declaring inventory completeness.
+
+
+## 10. User-approved candidate set — 2026-12-24
+
+The following candidates were explicitly supplied in the user's shared-conversation export and are **approved for catalog inclusion and engineering evaluation**. This is a user approval of the candidate set, not a source-code import, dependency approval, license clearance, or merge authorization. The adoption gates in Section 2 remain mandatory.
+
+### Rendering, geometry, physics and materials
+- [RenderKit/embree](https://github.com/RenderKit/embree) — optional CPU ray-tracing backend; desktop/offline reference rendering only.
+- [RenderKit/ospray](https://github.com/RenderKit/OSPRay) — optional offline/reference renderer; large dependency stack.
+- [zeux/meshoptimizer](https://github.com/zeux/meshoptimizer) — host-side mesh processing and deterministic asset optimization.
+- [jrouwe/JoltPhysics](https://github.com/jrouwe/JoltPhysics) — optional C++ physics adapter; target-specific memory, threading and determinism tests required.
+- [KhronosGroup/KTX-Software](https://github.com/KhronosGroup/KTX-Software) — texture containers/transcoding; restricted third-party decoder exclusions remain mandatory.
+- [BinomialLLC/basis_universal](https://github.com/BinomialLLC/basis_universal) — optional texture compression/transcoding; review bundled components and target formats.
+- [AcademySoftwareFoundation/OpenEXR](https://github.com/AcademySoftwareFoundation/openexr) — HDR interchange.
+- [AcademySoftwareFoundation/OpenColorIO](https://github.com/AcademySoftwareFoundation/OpenColorIO) — optional color management and ACES/LUT pipeline.
+- [KhronosGroup/glTF-Sample-Assets](https://github.com/KhronosGroup/glTF-Sample-Assets) — importer/material/animation test corpus; each asset's license and attribution remain separate.
+- [wolfpld/tracy](https://github.com/wolfpld/tracy) — optional local profiler; network capture/server disabled unless explicitly enabled.
+- [study-game-engines/spartan](https://github.com/study-game-engines/spartan) — architecture/research reference only pending license, source and maintenance review.
+- [dtrajko/MoravaEngine](https://github.com/dtrajko/MoravaEngine) — rendering architecture reference only pending license and maintenance review.
+- [juggrnaute/rayengine](https://github.com/juggrnaute/rayengine) — hardware-ray-tracing research only; no portable/runtime dependency assumed.
+- [renew-engine/renew](https://github.com/renew-engine/renew) — Rust/Vulkan architecture reference only; not a direct C++17 dependency.
+
+### AI, speech and defensive supply-chain tools
+- [ggml-org/llama.cpp](https://github.com/ggml-org/llama.cpp) — isolated local-inference benchmark candidate; no replacement of the independent `offline-llm-cpp` engine.
+- [ggml-org/whisper.cpp](https://github.com/ggml-org/whisper.cpp) — optional offline speech/transcription evaluation.
+- [google/osv-scanner](https://github.com/google/osv-scanner) — audit-time dependency vulnerability analysis with pinned/cached advisory data for offline operation.
+- [anchore/syft](https://github.com/anchore/syft) — SBOM generation.
+- [anchore/grype](https://github.com/anchore/grype) — SBOM/filesystem vulnerability scanning with signed, freshness-tracked offline database snapshots.
+
+### Audio, video and image pipeline
+- [libsndfile/libsamplerate](https://github.com/libsndfile/libsamplerate) — optional sample-rate conversion.
+- [libsndfile/libsndfile](https://github.com/libsndfile/libsndfile) — optional audio file I/O; LGPL obligations require explicit linking/distribution review.
+- [FFmpeg/FFmpeg](https://github.com/FFmpeg/FFmpeg) — optional media adapters; LGPL-only profile by default, GPL components disabled absent explicit approval.
+- [AOMediaCodec/libavif](https://github.com/AOMediaCodec/libavif) — optional AVIF tooling; bundled libaom and codec terms require review.
+
+### Embedded, data and corpus infrastructure
+- [libretro/libretro-common](https://github.com/libretro/libretro-common) — selected-file utility evaluation only; per-file notices must be retained.
+- [OpenWrt/openwrt](https://github.com/openwrt/openwrt) — firmware/security architecture reference only, not a library dependency.
+- [musl libc](https://git.musl-libc.org/cgit/musl/) — portability/libc research reference only.
+- [sqlite/sqlite](https://github.com/sqlite/sqlite) — offline metadata and FTS storage candidate; extension/build-script terms reviewed separately.
+- [duckdb/duckdb](https://github.com/duckdb/duckdb) — optional offline analytics candidate; memory/binary-size benchmarks required.
+
+### Approved destination routing additions
+- `pentest_agent`: OSV-Scanner, Syft/Grype and Zeek as defensive evidence tooling; no unapproved active response.
+- `maggots` and `maggots-v2`: llama.cpp/whisper.cpp only as isolated benchmark or optional adapter candidates; preserve existing interfaces.
+- `5-Senses-Video-Analyst`: whisper.cpp as an optional offline transcription candidate.
+- `game-engine-docs`: Spartan, MoravaEngine, RayEngine and renew as documented research references, not runtime dependencies.
+- `procedural-material` and `Game-Asset-Pipeline`: KTX, Basis Universal, libavif and glTF test assets, subject to per-component/per-asset rights checks.
+
+### Approval and execution ledger
+- Candidate-list approval: **APPROVED BY USER** (source: conversation text supplied on 2026-12-24).
+- Catalog inclusion: **AUTHORIZED**.
+- Source-level license/security/build audit: **PENDING**.
+- Pinned upstream commits and artifact hashes: **PENDING**.
+- Dependency/vendor/import authorization: **NOT GRANTED**.
+- Destination implementation and merge authorization: **NOT GRANTED**.
+- Dreamcast/SH-4 runtime adoption: **NOT GRANTED**; host-side asset tooling remains separately eligible for evaluation.
+- `ljrseals-dev/redesigned-fiesta`: **EXCLUDED — DO NOT MODIFY**.
+
