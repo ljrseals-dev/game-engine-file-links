@@ -71,3 +71,29 @@ Inspected `dc-sdk/README.md`: Dreamcast runtime is SH-4 + KallistiOS and shared 
 4. Execute audio, media and data work orders in isolated PRs after their dependency/license pins are approved.
 5. Keep AI and embedded decisions on hold until a distinct target boundary and measurable need are approved.
 6. For every implementation PR, record branch/base/head SHA, pinned upstream SHA and archive/binary hash, license/SBOM, exact build/test commands, CI run IDs, benchmarks and `NOT RUN` items. Never merge with red or missing required CI.
+
+
+## 2026-12-24 user-approved candidate reconciliation
+
+The user supplied the complete approved candidate shortlist in the conversation. The catalog now records those candidates as approved for inclusion/evaluation. This does not waive source-level gates or authorize dependency imports.
+
+### Additional isolated work orders to prepare after the current five
+
+| Work order | Destination | Scope | Gate |
+|---|---|---|---|
+| WO-PHYS-01 | `game-engine-files` | Jolt feasibility and optional adapter; deterministic collision tests, memory/threading limits, C++17 compatibility | No engine replacement; no Dreamcast target assumption |
+| WO-TEX-01 | `procedural-material` / `Game-Asset-Pipeline` | KTX + Basis Universal + libavif format, license and deterministic export matrix | Exclude restricted KTX ETC decoder; per-component license/SBOM |
+| WO-LLM-BENCH-01 | `offline-llm-cpp` | Isolated llama.cpp comparison using pinned, rights-cleared models and identical benchmark prompts | Do not link or replace the custom OLLM engine |
+| WO-SPEECH-01 | `video-maker` / `5-Senses-Video-Analyst` | whisper.cpp offline transcription evaluation | Model weights independently licensed and hashed |
+| WO-CINEMA-01 | `engine-cinema` / `modern-cinema` | OpenEXR/OpenColorIO and optional Embree/OSPRay reference-render pipeline | Optional adapters; no mandatory desktop dependency |
+| WO-RESEARCH-01 | `game-engine-docs` | Technical reference matrix for Spartan, MoravaEngine, RayEngine and renew | Research-only until license, maintenance and source review |
+| WO-EMBED-01 | `dc-sdk` | Host-only deterministic mesh/texture asset preprocessing | KOS/SH-4 runtime remains unchanged absent cross-build and hardware evidence |
+
+### Current execution boundary
+- User-approved catalog candidates: recorded.
+- Existing five destination work-order PRs: still draft; documentation-only.
+- New work orders above: planned, not yet opened as destination PRs.
+- Implementation code, vendored source, package manifests and submodules: NOT WRITTEN / NOT ADDED.
+- External clone/build, SBOM, vulnerability scan, fuzzing, offline tests and benchmarks: NOT RUN.
+- No PR merged; no destination repository modified by this reconciliation.
+- Next implementation candidate remains WO-RENDER-01 host-side meshoptimizer, after its draft work order is reviewed and the source is pinned/audited.
