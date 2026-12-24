@@ -207,7 +207,7 @@ These JavaScript/TypeScript resources are useful for browser-based or Three.js-f
 
 | Resource | Description | Link |
 |----------|-------------|------|
-| **Rapier TypeScript bindings (legacy repository)** | Original JavaScript bindings repository. This repository is archived and read-only; its contents were migrated into the main Rapier repository. Use the maintained TypeScript directory below for current development. | https://github.com/dimforge/rapier/tree/master/typescript |
+| **Rapier.js (archived legacy repository)** | Historical JavaScript bindings repository; archived and read-only. Retained only as a migration pointer. Use the maintained TypeScript directory in the main Rapier repository for current development. | https://github.com/dimforge/rapier.js |
 | **Rapier TypeScript bindings (current location)** | Official JavaScript/TypeScript bindings for the Rapier physics engine, maintained in the main Rapier repository. Suitable for 2D/3D rigid-body physics, collision detection, and scene queries in web applications. | https://github.com/dimforge/rapier/tree/master/typescript |
 | **pmndrs/postprocessing** | Three.js post-processing library providing an EffectComposer/pass workflow and effects such as bloom, blur, depth of field, color grading, chromatic aberration, SSAO, outlines, and tone mapping. Requires Three.js as a peer dependency. | https://github.com/pmndrs/postprocessing |
 | **postprocessing documentation** | API and usage documentation for the Three.js post-processing pipeline. | https://pmndrs.github.io/postprocessing/public/docs/ |
