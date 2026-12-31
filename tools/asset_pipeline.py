@@ -13,13 +13,13 @@ import sys
 from datetime import datetime, timezone
 
 SIGNATURES = (
-    (b"\\x89PNG\\r\\n\\x1a\\n", "image/png"),
-    (b"\\xff\\xd8\\xff", "image/jpeg"),
+    (b"\x89PNG\r\n\x1a\n", "image/png"),
+    (b"\xff\xd8\xff", "image/jpeg"),
     (b"GIF87a", "image/gif"),
     (b"GIF89a", "image/gif"),
     (b"RIFF", "application/riff"),
     (b"glTF", "model/gltf-binary"),
-    (b"PK\\x03\\x04", "application/zip"),
+    (b"PK\x03\x04", "application/zip"),
     (b"OggS", "application/ogg"),
     (b"fLaC", "audio/flac"),
     (b"ID3", "audio/mpeg"),
@@ -68,7 +68,7 @@ def inventory(root: Path) -> dict:
                     "source": {"kind": "local_staging", "uri": None},
                     "engine_compatibility": {"status": "not_assessed", "targets": []},
                 })
-            except (OSError, PermissionError) as exc:
+            except OSError as exc:
                 assets.append({
                     "path": path.relative_to(root).as_posix(),
                     "inventory_error": type(exc).__name__,
@@ -96,7 +96,7 @@ def main(argv: list[str] | None = None) -> int:
     try:
         manifest = inventory(args.directory)
         args.output.parent.mkdir(parents=True, exist_ok=True)
-        args.output.write_text(json.dumps(manifest, indent=2) + "\\n", encoding="utf-8")
+        args.output.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
     except (OSError, ValueError) as exc:
         print(f"asset-pipeline: {exc}", file=sys.stderr)
         return 2
