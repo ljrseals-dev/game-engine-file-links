@@ -20,7 +20,7 @@ class AssetPipelineTests(unittest.TestCase):
             self.assertFalse(result["policy"]["network_used"])
 
     def test_detects_png_signature(self):
-        media, method = detect_type(Path("asset.dat"), b"\\x89PNG\\r\\n\\x1a\\nrest")
+        media, method = detect_type(Path("asset.dat"), b"\x89PNG\r\n\x1a\nrest")
         self.assertEqual(media, "image/png")
         self.assertEqual(method, "signature")
 
