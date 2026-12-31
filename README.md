@@ -332,3 +332,13 @@ This section is a **discovery catalog**, not an install manifest. The projects s
 - Unity Boss Room is a Unity sample, not a general-purpose multiplayer library.
 - Audio and agent tools may require their own runtimes, services, or MCP hosts. Review their READMEs and dependency/security posture before enabling them.
 - This catalog records links for evaluation. It does **not** install dependencies, execute third-party code, or imply that any project has been integrated or tested here.
+
+
+---
+
+## Asset Intelligence Pipeline & External Tool Discovery
+
+- [Asset intelligence pipeline](asset-pipeline/README.md) — offline-first inventory and provenance foundation.
+- [External asset tool discovery catalog](asset-pipeline/EXTERNAL-TOOL-DISCOVERY-CATALOG.md) — curated candidates for 2D art, VFX, rigging and 3D generation, with license and adoption gates.
+
+Catalog inclusion is not approval to install, execute, redistribute, or commercially use a project. Pin upstream commits, review model/data/artwork/dependency licenses separately, and require target-specific compatibility evidence before adoption.
