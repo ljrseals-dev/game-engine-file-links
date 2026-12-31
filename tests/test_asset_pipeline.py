@@ -48,9 +48,9 @@ class AssetPipelinePilotTests(unittest.TestCase):
             # Signature fixtures deliberately exercise inventory only. They are not
             # claimed to be fully decoded PNG files or redistributable art assets.
             frames = {
-                "smoke_0002.png": b"\\x89PNG\\r\\n\\x1a\\nframe-two",
-                "smoke_0001.png": b"\\x89PNG\\r\\n\\x1a\\nframe-one",
-                "smoke_0003.png": b"\\x89PNG\\r\\n\\x1a\\nframe-three",
+                "smoke_0002.png": b"\x89PNG\r\n\x1a\nframe-two",
+                "smoke_0001.png": b"\x89PNG\r\n\x1a\nframe-one",
+                "smoke_0003.png": b"\x89PNG\r\n\x1a\nframe-three",
             }
             for name, payload in frames.items():
                 (root / name).write_bytes(payload)
