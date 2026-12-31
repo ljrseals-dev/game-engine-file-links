@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/ljrseals-dev/game-engine-file-links/blob/main/schemas/asset-manifest.schema.json",
+  "title": "Game Engine File Links Asset Manifest",
+  "type": "object",
+  "required": ["schema_version", "generated_at", "policy", "assets"],
+  "properties": {
+    "schema_version": {"const": "1.0.0"},
+    "generated_at": {"type": "string", "format": "date-time"},
+    "inventory_root_label": {"type": "string"},
+    "policy": {
+      "type": "object",
+      "required": ["network_used", "files_modified", "archives_extracted", "code_executed", "license_default"],
+      "properties": {
+        "network_used": {"const": false},
+        "files_modified": {"const": false},
+        "archives_extracted": {"const": false},
+        "code_executed": {"const": false},
+        "license_default": {"const": "unknown"}
+      },
+      "additionalProperties": false
+    },
+    "assets": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["asset_id", "path", "size_bytes", "sha256", "media_type", "license_status", "source", "engine_compatibility"],
+        "properties": {
+          "asset_id": {"type": "string", "minLength": 1},
+          "path": {"type": "string", "minLength": 1},
+          "size_bytes": {"type": "integer", "minimum": 0},
+          "sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+          "media_type": {"type": "string"},
+          "media_type_detection": {"enum": ["signature", "extension_guess", "unknown"]},
+          "license_status": {"enum": ["unknown", "metadata_only", "review_required", "approved", "restricted", "prohibited", "public_domain_verified", "license_verified"]},
+          "source": {"type": "object", "required": ["kind", "uri"], "properties": {"kind": {"type": "string"}, "uri": {"type": ["string", "null"]}},
+            "additionalProperties": false},
+          "engine_compatibility": {"type": "object", "required": ["status", "targets"], "properties": {"status": {"enum": ["not_assessed", "partial", "verified", "incompatible"]}, "targets": {"type": "array", "items": {"type": "string"}}}, "additionalProperties": false}
+        },
+        "additionalProperties": true
+      }
+    }
+  },
+  "additionalProperties": false
+}
