@@ -332,3 +332,17 @@ This section is a **discovery catalog**, not an install manifest. The projects s
 - Unity Boss Room is a Unity sample, not a general-purpose multiplayer library.
 - Audio and agent tools may require their own runtimes, services, or MCP hosts. Review their READMEs and dependency/security posture before enabling them.
 - This catalog records links for evaluation. It does **not** install dependencies, execute third-party code, or imply that any project has been integrated or tested here.
+
+
+---
+
+## CRO-backed Asset Intelligence Pipeline
+
+The repository now has an initial offline-first asset inventory foundation and a CRO evaluation workflow:
+
+- [Asset pipeline overview](asset-pipeline/README.md)
+- [Asset manifest schema](schemas/asset-manifest.schema.json)
+- [CRO asset pipeline cycle](cro-integration/ASSET-PIPELINE-CRO-CYCLE.md)
+- [Scanner CLI](tools/asset_pipeline.py)
+
+The current scanner inventories files already staged locally, records SHA-256 digests and conservative type hints, and defaults licensing to unknown. It does not download, extract, execute, modify source assets, or claim engine compatibility. Format converters, preview UI, and engine adapters remain future evidence-gated milestones.
