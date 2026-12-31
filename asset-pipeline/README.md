@@ -23,6 +23,10 @@ The scanner records SHA-256, byte size, extension, detected signature where know
 - Hashes establish byte identity, not authenticity, ownership, or safety.
 - Do not mark a format as engine-compatible without adapter-specific tests.
 
+## 2D/VFX interchange pilot
+
+- [2D/VFX interchange pilot preflight](2D-VFX-INTERCHANGE-PILOT.md) — synthetic signature fixtures and deterministic inventory checks. This is not a decoder or engine adapter; alpha, dimensions, animation timing and target-engine compatibility remain unverified.
+
 ## Planned stages
 
 1. Inventory and provenance (this foundation).
