@@ -332,3 +332,8 @@ This section is a **discovery catalog**, not an install manifest. The projects s
 - Unity Boss Room is a Unity sample, not a general-purpose multiplayer library.
 - Audio and agent tools may require their own runtimes, services, or MCP hosts. Review their READMEs and dependency/security posture before enabling them.
 - This catalog records links for evaluation. It does **not** install dependencies, execute third-party code, or imply that any project has been integrated or tested here.
+
+
+## Additional upstream renderer reference
+
+- [Tambora — Blender Vulkan ray-tracing renderer evaluation](catalog/TAMBORA-RENDERER-REFERENCE.md) — research-only candidate; GPL-3.0-or-later and bundled third-party notices require review. No source import or integration is authorized by this listing.
